@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{title}}, {{date}}</title>
+<meta name="description" content="A short, hand-tuned list of industry headlines with links to the original stories.">
+<style>
+/* Hallmark · v2.0.0 · genre: editorial · theme: custom · shape: app screen · signature: the front page with ruled topic columns */
+:root {
+  --paper: #ffffff;
+  --ink: #10131a;
+  --quiet: #575d6b;
+  --rule: #c9cdd6;
+  --heavy: #10131a;
+  --link: #0a3fb5;
+  --serif: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
+  --size-small: 0.9375rem;
+  --size-body: 1.0625rem;
+  --size-story: 1.1875rem;
+  --size-lead: clamp(1.9rem, 1.2rem + 2.6vw, 3.1rem);
+  --size-mast: clamp(1.5rem, 1.2rem + 1.2vw, 2rem);
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper: #12141a;
+    --ink: #eceef3;
+    --quiet: #a2a8b6;
+    --rule: #343945;
+    --heavy: #eceef3;
+    --link: #9dbcff;
+  }
+}
+* { box-sizing: border-box; }
+html, body { overflow-x: clip; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: var(--size-body)/1.5 var(--serif); }
+.sheet { max-width: 74rem; margin: 0 auto; padding: 2rem 1.5rem 4rem; }
+h1, h2, h3, p { margin: 0; overflow-wrap: break-word; min-width: 0; font-weight: 400; }
+.mast {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.25rem 2rem;
+  padding-bottom: 0.9rem;
+  border-bottom: 3px solid var(--heavy);
+}
+h1 { font-size: var(--size-mast); font-weight: 700; }
+.mast time, .about, article p, .problems, nav { color: var(--quiet); font-size: var(--size-small); }
+.about { padding: 0.7rem 0; border-bottom: 1px solid var(--rule); }
+a { color: inherit; text-decoration: none; }
+a:hover { color: var(--link); text-decoration: underline; text-underline-offset: 0.15em; text-decoration-thickness: 1px; }
+a:active { color: var(--link); }
+a:focus-visible { outline: 2px solid var(--link); outline-offset: 3px; }
+.lead { padding: 2.25rem 0; border-bottom: 1px solid var(--rule); }
+.lead h2 { font-size: var(--size-lead); line-height: 1.12; font-weight: 700; max-width: 22ch; text-wrap: balance; }
+.lead p { margin-top: 0.9rem; }
+.topics { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); gap: 2.5rem 3rem; padding: 1.75rem 0 2.5rem; }
+.topics section { position: relative; }
+.topics section + section::before { content: ""; position: absolute; inset: 0 auto 0 -1.5rem; border-left: 1px solid var(--rule); }
+.topics h2 { color: var(--link); font-size: var(--size-body); font-weight: 700; margin-bottom: 0.9rem; }
+.topics article + article { margin-top: 1.1rem; padding-top: 1.1rem; border-top: 1px solid var(--rule); }
+.topics h3 { font-size: var(--size-story); line-height: 1.3; }
+.topics article p { margin-top: 0.3rem; }
+.empty { padding: 2.5rem 0; max-width: 36rem; }
+nav { border-top: 1px solid var(--rule); padding-top: 1.25rem; }
+nav h2 { font-size: var(--size-small); font-weight: 700; color: var(--ink); }
+nav ul { list-style: none; display: flex; flex-wrap: wrap; gap: 0.4rem 1.5rem; margin: 0.5rem 0 0; padding: 0; }
+nav a { text-decoration: underline; text-underline-offset: 0.2em; text-decoration-color: var(--rule); }
+.problems { margin-top: 1.5rem; }
+@media (max-width: 44rem) {
+  .sheet { padding: 1.25rem 1rem 3rem; }
+  .topics section + section::before { display: none; }
+}
+@media (prefers-reduced-motion: reduce) { * { animation: none; transition: none; } }
+@media print { .sheet { padding: 0; } nav { display: none; } }
+</style>
+</head>
+<body>
+<div class="sheet">
+  <header class="mast"><h1>{{title}}</h1><time datetime="{{isoDate}}">{{date}}</time></header>
+  <p class="about">{{about}}</p>
+  <main>
+    {{lead}}
+    <div class="topics">{{topics}}</div>
+  </main>
+  {{editions}}
+  {{problems}}
+</div>
+</body>
+</html>

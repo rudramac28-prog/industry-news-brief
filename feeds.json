@@ -1,0 +1,21 @@
+{
+  "title": "Sales and AI brief",
+  "stories": 14,
+  "perSource": 3,
+  "days": 3,
+  "topics": [
+    { "name": "AI in sales", "words": ["sales agent", "AI SDR", "AI agent", "AI agents", "agentic", "copilot", "sales AI", "CRM", "Agentforce"] },
+    { "name": "Outreach and email", "words": ["outreach", "cold email", "cold call", "prospecting", "deliverability", "email", "follow-up", "LinkedIn", "SDR"] },
+    { "name": "Growth and revenue", "words": ["go-to-market", "GTM", "pipeline", "revenue", "pricing", "ARR", "growth", "churn", "sales team", "quota"] },
+    { "name": "Funding and deals", "words": ["raises", "funding", "Series A", "Series B", "Series C", "acquires", "acquisition", "IPO", "valuation"] }
+  ],
+  "feeds": [
+    { "name": "TechCrunch Enterprise", "url": "https://techcrunch.com/category/enterprise/feed/" },
+    { "name": "SaaStr", "url": "https://www.saastr.com/feed/" },
+    { "name": "MarTech", "url": "https://martech.org/feed/" },
+    { "name": "HubSpot Sales", "url": "https://blog.hubspot.com/sales/rss.xml" },
+    { "name": "Salesforce", "url": "https://www.salesforce.com/blog/feed/" },
+    { "name": "OpenAI", "url": "https://openai.com/news/rss.xml" },
+    { "name": "Tomasz Tunguz", "url": "https://tomtunguz.com/index.xml" }
+  ]
+}
